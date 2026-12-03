@@ -68,7 +68,7 @@ val generateModJson = tasks.register<FabricModJsonV1Task>("generateModJson") {
         licenses.add(prop("mod_license"))
         entrypoint("main") {
             adapter = "kotlin"
-            value = "com.npg418.examplemod.FabricMain"
+            value = "com.npg418.examplemod.ExampleModFabric"
         }
         entrypoint("fabric-datagen") {
             adapter = "kotlin"
