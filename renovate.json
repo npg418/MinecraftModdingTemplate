@@ -5,7 +5,21 @@
   "schedule": ["before 9am on monday"],
   "packageRules": [
     {
-      "description": "Fetch Fabric artifacts from the Fabric Maven",
+      "description": "Fetch Gradle plugins from Gradle Plugin Portal instead of Maven Central",
+      "matchManagers": ["gradle"],
+      "matchDepTypes": ["plugin"],
+      "registryUrls": ["https://plugins.gradle.org/m2/"]
+    },
+    {
+      "description": "Fetch .gradle.plugin marker artifacts and Kotlin Gradle Plugin from Gradle Plugin Portal",
+      "matchPackageNames": [
+        "/\\.gradle\\.plugin$/",
+        "org.jetbrains.kotlin:kotlin-gradle-plugin"
+      ],
+      "registryUrls": ["https://plugins.gradle.org/m2/"]
+    },
+    {
+      "description": "Fetch Fabric artifacts (including Loom plugins) from the Fabric Maven",
       "matchPackageNames": ["net.fabricmc.**"],
       "registryUrls": ["https://maven.fabricmc.net/"]
     },
@@ -13,6 +27,16 @@
       "description": "Fetch Mod Menu from the TerraformersMC Maven",
       "matchPackageNames": ["com.terraformersmc**"],
       "registryUrls": ["https://maven.terraformersmc.com/releases/"]
+    },
+    {
+      "description": "Fetch NeoForge artifacts from the NeoForged Maven",
+      "matchPackageNames": ["net.neoforged.**"],
+      "registryUrls": ["https://maven.neoforged.net/releases/"]
+    },
+    {
+      "description": "Fetch Kotlin for Forge from its GitHub Pages Maven",
+      "matchPackageNames": ["thedarkcolour.**"],
+      "registryUrls": ["https://thedarkcolour.github.io/KotlinForForge/"]
     },
     {
       "description": "Manage Minecraft itself manually; curse.maven is handled by the custom manager",
