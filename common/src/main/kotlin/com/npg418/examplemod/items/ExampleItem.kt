@@ -1,5 +1,6 @@
 package com.npg418.examplemod.items
 
+import com.npg418.examplemod.Platform
 import com.npg418.examplemod.config.CommonConfig
 import net.minecraft.network.chat.Component
 import net.minecraft.world.InteractionHand
@@ -24,7 +25,9 @@ class ExampleItem : Item(Properties().stacksTo(1).durability(64)) {
             player.displayClientMessage(
                 Component.literal(CommonConfig.Item.greetingLang.greet)
                     .append(player.name)
-                    .append(Component.literal("!")),
+                    .append("!\n")
+                    .append("isDev: ${Platform.isDevEnvironment}\n")
+                    .append("loader: ${Platform.loaderName}"),
                 false
             )
         } else {

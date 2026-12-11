@@ -8,7 +8,7 @@ mixin = "0.8.5"
 # https://docs.google.com/spreadsheets/d/1v8K90PBa5qPFrlHBA8PSqlBTYCcp078o5E2XQbt5BUs/edit?usp=sharing
 kotlinforforge = { prefer = "4.12.0", strictly = "[4,5)" }
 
-# https://www.curseforge.com/minecraft/mc-mods/configured/files/all?gameVersionTypeId=1
+#renovate: curse=457570 loader=forge
 configured = "5180900" # v2.2.3
 
 [libraries]

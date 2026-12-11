@@ -8,7 +8,7 @@ import net.minecraft.core.Registry
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.resources.ResourceLocation
 
-class FabricMain : ModInitializer {
+object ExampleModFabric : ModInitializer {
     override fun onInitialize() {
         ExampleMod.LOGGER.debug("Hello from Fabric Mod!")
 

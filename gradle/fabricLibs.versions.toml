@@ -1,9 +1,10 @@
 [versions]
-# https://fabricmc.net/develop
+#renovate: depName=net.fabricmc:fabric-loader registryUrl=https://maven.fabricmc.net/
 fabric-loader = { prefer = "0.20.1", strictly = "[0.19.5,)" }
+#renovate: depName=net.fabricmc.fabric-api:fabric-api registryUrl=https://maven.fabricmc.net/ extractVersion=^(?<version>.+\+1\.20\.1)$
 fabric-api = { prefer = "0.92.12+1.20.1", strictly = "[0,)" }
 
-# https://maven.fabricmc.net/net/fabricmc/fabric-language-kotlin
+#renovate: depName=net.fabricmc:fabric-language-kotlin registryUrl=https://maven.fabricmc.net/
 fabric-kotlin = { prefer = "1.14.2+kotlin.2.4.21", strictly = "[1.13.13,)" }
 
 # https://modrinth.com/mod/modmenu/versions?l=fabric

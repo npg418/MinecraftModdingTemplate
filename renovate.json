@@ -1,0 +1,75 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "timezone": "Asia/Tokyo",
+  "schedule": ["before 9am on monday"],
+  "packageRules": [
+    {
+      "description": "Fetch Fabric artifacts from the Fabric Maven",
+      "matchPackageNames": ["net.fabricmc.**"],
+      "registryUrls": ["https://maven.fabricmc.net/"]
+    },
+    {
+      "description": "Fetch Mod Menu from the TerraformersMC Maven",
+      "matchPackageNames": ["com.terraformersmc**"],
+      "registryUrls": ["https://maven.terraformersmc.com/releases/"]
+    },
+    {
+      "description": "Manage Minecraft itself manually; curse.maven is handled by the custom manager",
+      "matchPackageNames": ["com.mojang:minecraft", "curse.maven:**"],
+      "enabled": false
+    },
+    {
+      "description": "CurseForge file IDs jump by large amounts, so lift the major increment limit",
+      "matchDatasources": ["custom.cfwidget-forge", "custom.cfwidget-fabric"],
+      "maxMajorIncrement": 0
+    },
+    {
+      "description": "Group Gradle plugin updates into a single PR",
+      "matchManagers": ["gradle"],
+      "matchDepTypes": ["plugin"],
+      "groupName": "gradle plugins"
+    },
+    {
+      "description": "Automatically merge pull requests",
+      "matchUpdateTypes": ["minor", "patch"],
+      "automerge": true
+    }
+  ],
+  "customDatasources": {
+    "cfwidget-forge": {
+      "defaultRegistryUrlTemplate": "https://api.cfwidget.com/{{packageName}}",
+      "format": "json",
+      "transformTemplates": [
+        "{ \"releases\": files[type=\"release\" and \"1.20.1\" in versions and \"Forge\" in versions].{ \"version\": $string(id) } }"
+      ]
+    },
+    "cfwidget-fabric": {
+      "defaultRegistryUrlTemplate": "https://api.cfwidget.com/{{packageName}}",
+      "format": "json",
+      "transformTemplates": [
+        "{ \"releases\": files[type=\"release\" and \"1.20.1\" in versions and \"Fabric\" in versions].{ \"version\": $string(id) } }"
+      ]
+    }
+  },
+  "customManagers": [
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["/^gradle/.+\\.versions\\.toml$/"],
+      "matchStrings": [
+        "#\\s*renovate:\\s*curse=(?<packageName>\\d+)\\s+loader=(?<loader>\\w+)\\s*\\n\\s*(?<depName>[\\w.-]+)\\s*=\\s*\"(?<currentValue>\\d+)\""
+      ],
+      "datasourceTemplate": "custom.cfwidget-{{{loader}}}",
+      "versioningTemplate": "regex:^(?<major>\\d+)$"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["/^gradle/.+\\.versions\\.toml$/"],
+      "matchStrings": [
+        "#\\s*renovate:\\s*depName=(?<depName>\\S+)\\s+registryUrl=(?<registryUrl>\\S+)(?:\\s+extractVersion=(?<extractVersion>\\S+))?\\s*\\n\\s*[\\w.-]+\\s*=\\s*\\{\\s*prefer\\s*=\\s*\"(?<currentValue>[^\"]+)\""
+      ],
+      "datasourceTemplate": "maven",
+      "versioningTemplate": "maven"
+    }
+  ]
+}

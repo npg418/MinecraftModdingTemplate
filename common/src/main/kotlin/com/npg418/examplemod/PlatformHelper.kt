@@ -3,6 +3,7 @@ package com.npg418.examplemod
 import java.util.*
 
 interface PlatformHelper {
+    val loaderName: String
     val isDevEnvironment: Boolean
     fun isModLoaded(id: String): Boolean
 }
