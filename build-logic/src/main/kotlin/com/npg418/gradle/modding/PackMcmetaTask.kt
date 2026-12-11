@@ -1,5 +1,3 @@
-@file:Suppress("unused")
-
 package com.npg418.gradle.modding
 
 import groovy.json.JsonOutput
