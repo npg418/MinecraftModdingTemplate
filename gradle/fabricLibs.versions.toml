@@ -2,7 +2,7 @@
 #renovate: depName=net.fabricmc:fabric-loader registryUrl=https://maven.fabricmc.net/
 fabric-loader = { prefer = "0.20.1", strictly = "[0.19.5,)" }
 #renovate: depName=net.fabricmc.fabric-api:fabric-api registryUrl=https://maven.fabricmc.net/ extractVersion=^(?<version>.+\+1\.21\.1)$
-fabric-api = { prefer = "0.116.17+1.21.1", strictly = "[0,)" }
+fabric-api = { prefer = "0.116.19+1.21.1", strictly = "[0,)" }
 #renovate: depName=net.fabricmc:fabric-language-kotlin registryUrl=https://maven.fabricmc.net/
 fabric-kotlin = { prefer = "1.14.2+kotlin.2.4.21", strictly = "[1.13.13,)" }
 
