@@ -11,7 +11,7 @@
     },
     {
       "description": "Fetch Mod Menu from the TerraformersMC Maven",
-      "matchPackageNames": ["com.terraformersmc:**"],
+      "matchPackageNames": ["com.terraformersmc**"],
       "registryUrls": ["https://maven.terraformersmc.com/releases/"]
     },
     {
@@ -21,7 +21,7 @@
     },
     {
       "description": "CurseForge file IDs jump by large amounts, so lift the major increment limit",
-      "matchDatasources": ["custom.cfwidget"],
+      "matchDatasources": ["custom.cfwidget-neoforge", "custom.cfwidget-fabric"],
       "maxMajorIncrement": 0
     },
     {
@@ -29,11 +29,6 @@
       "matchManagers": ["gradle"],
       "matchDepTypes": ["plugin"],
       "groupName": "gradle plugins"
-    },
-    {
-      "description": "Keep Kotlin for Forge within the 5.x range, matching the strictly constraint in neoforgeLibs.versions.toml",
-      "matchPackageNames": ["thedarkcolour:kotlinforforge-neoforge"],
-      "allowedVersions": "/^5\\./"
     }
   ],
   "customDatasources": {
@@ -64,11 +59,11 @@
     },
     {
       "customType": "regex",
-      "managerFilePatterns": ["/^gradle/neoforgeLibs\\.versions\\.toml$/"],
-      "matchStrings": ["kotlinforforge\\s*=\\s*\\{\\s*prefer\\s*=\\s*\"(?<currentValue>[^\"]+)\""],
-      "depNameTemplate": "thedarkcolour:kotlinforforge-neoforge",
+      "managerFilePatterns": ["/^gradle/.+\\.versions\\.toml$/"],
+      "matchStrings": [
+        "#\\s*renovate:\\s*depName=(?<depName>\\S+)\\s+registryUrl=(?<registryUrl>\\S+)(?:\\s+extractVersion=(?<extractVersion>\\S+))?\\s*\\n\\s*[\\w.-]+\\s*=\\s*\\{\\s*prefer\\s*=\\s*\"(?<currentValue>[^\"]+)\""
+      ],
       "datasourceTemplate": "maven",
-      "registryUrlTemplate": "https://thedarkcolour.github.io/KotlinForForge/",
       "versioningTemplate": "maven"
     }
   ]

@@ -1,18 +1,15 @@
 [versions]
-# https://projects.neoforged.net/neoforged/neoforge
+#renovate: depName=net.neoforged:neoforge registryUrl=https://maven.neoforged.net/releases/ extractVersion=^(?<version>21\.1\..+)$
 neoforge = { prefer = "21.1.248", strictly = "[21,21.1]" }
-
-# https://docs.google.com/spreadsheets/d/1v8K90PBa5qPFrlHBA8PSqlBTYCcp078o5E2XQbt5BUs/edit?usp=sharing
+#renovate: depName=thedarkcolour:kotlinforforge-neoforge registryUrl=https://thedarkcolour.github.io/KotlinForForge/ extractVersion=^(?<version>5\..+)$
 kotlinforforge = { prefer = "5.10.0", strictly = "[5.10,6)" }
 
-# https://www.curseforge.com/minecraft/mc-mods/configured/files/all?gameVersionTypeId=6
 #renovate: curse=457570 loader=neoforge
 configured = "7276577"
 
 [libraries]
 #noinspection UnusedVersionCatalogEntry
 neoforge = { group = "net.neoforged", name = "neoforge", version.ref = "neoforge" }
-
 kotlinforforge = { group = "thedarkcolour", name = "kotlinforforge-neoforge", version.ref = "kotlinforforge" }
 
 configured = { group = "curse.maven", name = "configured-457570", version.ref = "configured" }
