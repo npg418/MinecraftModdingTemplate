@@ -1,5 +1,5 @@
 [versions]
-kotlin = "2.4.21"
+kotlin = "2.5.0"
 idea-ext = "1.4.1"
 nightconfig = "3.9.0"
 
