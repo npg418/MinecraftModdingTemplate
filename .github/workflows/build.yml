@@ -1,10 +1,6 @@
 name: Build
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - '1.21'
-      - '1.20.1'
   pull_request:
 jobs:
   build:
