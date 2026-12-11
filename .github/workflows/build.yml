@@ -16,4 +16,4 @@ jobs:
           distribution: temurin
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v6
-      - run: ./gradlew build
+      - run: chmod u+x ./gradlew && ./gradlew build
