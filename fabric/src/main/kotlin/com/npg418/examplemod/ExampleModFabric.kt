@@ -14,7 +14,7 @@ object ExampleModFabric : ModInitializer {
 
         CONFIGS.forEach { FabricConfigBuilder(it).register(ExampleMod.MODID) }
 
-        ITEM_MAP.forEach { (name, item) ->
+        ITEM_MAP.forEach { [name, item] ->
             Registry.register(
                 BuiltInRegistries.ITEM,
                 ResourceLocation.fromNamespaceAndPath(ExampleMod.MODID, name),
