@@ -29,6 +29,11 @@
       "matchManagers": ["gradle"],
       "matchDepTypes": ["plugin"],
       "groupName": "gradle plugins"
+    },
+    {
+      "description": "Automatically merge pull requests",
+      "matchUpdateTypes": ["minor", "patch"],
+      "automerge": true
     }
   ],
   "customDatasources": {
