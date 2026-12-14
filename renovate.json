@@ -48,6 +48,15 @@
       ]
     },
     {
+      "description": "Fetch Parchment mappings from the ParchmentMC Maven",
+      "matchPackageNames": [
+        "org.parchmentmc**"
+      ],
+      "registryUrls": [
+        "https://maven.parchmentmc.org/"
+      ]
+    },
+    {
       "description": "Fetch NeoForge artifacts from the NeoForged Maven",
       "matchPackageNames": [
         "net.neoforged**"
