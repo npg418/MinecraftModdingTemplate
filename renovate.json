@@ -1,62 +1,109 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:recommended"],
+  "extends": [
+    "config:recommended"
+  ],
   "timezone": "Asia/Tokyo",
-  "schedule": ["before 9am on monday"],
+  "schedule": [
+    "before 9am on Monday"
+  ],
   "packageRules": [
     {
       "description": "Fetch Gradle plugins from Gradle Plugin Portal instead of Maven Central",
-      "matchManagers": ["gradle"],
-      "matchDepTypes": ["plugin"],
-      "registryUrls": ["https://plugins.gradle.org/m2/"]
+      "matchManagers": [
+        "gradle"
+      ],
+      "matchDepTypes": [
+        "plugin"
+      ],
+      "registryUrls": [
+        "https://plugins.gradle.org/m2/"
+      ]
     },
     {
-      "description": "Fetch .gradle.plugin marker artifacts and Kotlin Gradle Plugin from Gradle Plugin Portal",
+      "description": "Fetch gradle plugin artifacts from Gradle Plugin Portal",
       "matchPackageNames": [
-        "/\\.gradle\\.plugin$/",
-        "org.jetbrains.kotlin:kotlin-gradle-plugin"
+        "/[.-]gradle[.-]plugin$/"
       ],
-      "registryUrls": ["https://plugins.gradle.org/m2/"]
+      "registryUrls": [
+        "https://plugins.gradle.org/m2/"
+      ]
     },
     {
       "description": "Fetch Fabric artifacts (including Loom plugins) from the Fabric Maven",
-      "matchPackageNames": ["net.fabricmc.**"],
-      "registryUrls": ["https://maven.fabricmc.net/"]
+      "matchPackageNames": [
+        "net.fabricmc**"
+      ],
+      "registryUrls": [
+        "https://maven.fabricmc.net/"
+      ]
     },
     {
       "description": "Fetch Mod Menu from the TerraformersMC Maven",
-      "matchPackageNames": ["com.terraformersmc**"],
-      "registryUrls": ["https://maven.terraformersmc.com/releases/"]
+      "matchPackageNames": [
+        "com.terraformersmc**"
+      ],
+      "registryUrls": [
+        "https://maven.terraformersmc.com/releases/"
+      ]
     },
     {
       "description": "Fetch NeoForge artifacts from the NeoForged Maven",
-      "matchPackageNames": ["net.neoforged.**"],
-      "registryUrls": ["https://maven.neoforged.net/releases/"]
+      "matchPackageNames": [
+        "net.neoforged**"
+      ],
+      "registryUrls": [
+        "https://maven.neoforged.net/releases/"
+      ]
     },
     {
       "description": "Fetch Kotlin for Forge from its GitHub Pages Maven",
-      "matchPackageNames": ["thedarkcolour.**"],
-      "registryUrls": ["https://thedarkcolour.github.io/KotlinForForge/"]
+      "matchPackageNames": [
+        "thedarkcolour:kotlinforforge**"
+      ],
+      "registryUrls": [
+        "https://thedarkcolour.github.io/KotlinForForge/"
+      ]
+    },
+    {
+      "description": "Fabric API: only builds for the target Minecraft version",
+      "matchPackageNames": [
+        "net.fabricmc.fabric-api:fabric-api"
+      ],
+      "extractVersion": "^(?<version>.+\\+1\\.21\\.1)$"
     },
     {
       "description": "Manage Minecraft itself manually; curse.maven is handled by the custom manager",
-      "matchPackageNames": ["com.mojang:minecraft", "curse.maven:**"],
+      "matchPackageNames": [
+        "com.mojang:minecraft",
+        "curse.maven:**"
+      ],
       "enabled": false
     },
     {
       "description": "CurseForge file IDs jump by large amounts, so lift the major increment limit",
-      "matchDatasources": ["custom.cfwidget-neoforge", "custom.cfwidget-fabric"],
+      "matchDatasources": [
+        "custom.cfwidget-neoforge",
+        "custom.cfwidget-fabric"
+      ],
       "maxMajorIncrement": 0
     },
     {
       "description": "Group Gradle plugin updates into a single PR",
-      "matchManagers": ["gradle"],
-      "matchDepTypes": ["plugin"],
+      "matchManagers": [
+        "gradle"
+      ],
+      "matchDepTypes": [
+        "plugin"
+      ],
       "groupName": "gradle plugins"
     },
     {
       "description": "Automatically merge pull requests",
-      "matchUpdateTypes": ["minor", "patch"],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
       "automerge": true
     }
   ],
@@ -78,19 +125,40 @@
   },
   "customManagers": [
     {
-      "customType": "regex",
-      "managerFilePatterns": ["/^gradle/.+\\.versions\\.toml$/"],
-      "matchStrings": [
-        "#\\s*renovate:\\s*curse=(?<packageName>\\d+)\\s+loader=(?<loader>\\w+)\\s*\\n\\s*(?<depName>[\\w.-]+)\\s*=\\s*\"(?<currentValue>\\d+)\""
+      "description": "Cursemaven (neoforge)",
+      "customType": "jsonata",
+      "fileFormat": "toml",
+      "managerFilePatterns": [
+        "/^gradle/neoforgeLibs\\.versions\\.toml$/"
       ],
-      "datasourceTemplate": "custom.cfwidget-{{{loader}}}",
+      "matchStrings": [
+        "$each(libraries, function($l){\n  $l.group = \"curse.maven\" ? (\n    $v := $lookup(versions, $l.version.ref);\n    $v ? {\n      \"depName\": $l.name,\n      \"packageName\": $split($l.name, \"-\")[-1],\n      \"currentValue\": $v\n    }\n  )\n})"
+      ],
+      "datasourceTemplate": "custom.cfwidget-neoforge",
       "versioningTemplate": "regex:^(?<major>\\d+)$"
     },
     {
-      "customType": "regex",
-      "managerFilePatterns": ["/^gradle/.+\\.versions\\.toml$/"],
+      "description": "Cursemaven (fabric)",
+      "customType": "jsonata",
+      "fileFormat": "toml",
+      "managerFilePatterns": [
+        "/^gradle/fabricLibs\\.versions\\.toml$/"
+      ],
       "matchStrings": [
-        "#\\s*renovate:\\s*depName=(?<depName>\\S+)\\s+registryUrl=(?<registryUrl>\\S+)(?:\\s+extractVersion=(?<extractVersion>\\S+))?\\s*\\n\\s*[\\w.-]+\\s*=\\s*\\{\\s*prefer\\s*=\\s*\"(?<currentValue>[^\"]+)\""
+        "$each(libraries, function($l){\n  $l.group = \"curse.maven\" ? (\n    $v := $lookup(versions, $l.version.ref);\n    $v ? {\n      \"depName\": $l.name,\n      \"packageName\": $split($l.name, \"-\")[-1],\n      \"currentValue\": $v\n    }\n  )\n})"
+      ],
+      "datasourceTemplate": "custom.cfwidget-fabric",
+      "versioningTemplate": "regex:^(?<major>\\d+)$"
+    },
+    {
+      "description": "Gradle rich versions (prefer + strictly range) in version catalogs",
+      "customType": "jsonata",
+      "fileFormat": "toml",
+      "managerFilePatterns": [
+        "/^gradle/.+\\.versions\\.toml$/"
+      ],
+      "matchStrings": [
+        "$each(libraries, function($l){\n  (\n    $x := $lookup(versions, $l.version.ref);\n    $p := $split($substring($x.strictly, 1, $length($x.strictly) - 2), \",\");\n    $lo := $trim($p[0]);\n    $up := $trim($p[1]);\n    $n := $count($split($up, \".\"));\n    $x.prefer ? {\n      \"depName\": $l.group & \":\" & $l.name,\n      \"currentValue\": $x.prefer,\n      \"extractVersion\": $up != \"\" ? \"^(?<version>\" & $replace($join($split($lo, \".\")[[0..$n-1]], \".\"), \".\", \"\\\\.\") & \"\\\\..+)$\"\n    }\n  )\n})"
       ],
       "datasourceTemplate": "maven",
       "versioningTemplate": "maven"
