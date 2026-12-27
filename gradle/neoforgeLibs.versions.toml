@@ -1,5 +1,5 @@
 [versions]
-neoforge = { prefer = "21.1.268", strictly = "[21.1,21.2)" }
+neoforge = { prefer = "21.1.269", strictly = "[21.1,21.2)" }
 kotlinforforge = { prefer = "5.13.0", strictly = "[5.10,6)" }
 
 configured = "7276577"
