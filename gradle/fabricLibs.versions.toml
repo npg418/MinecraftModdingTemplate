@@ -3,7 +3,7 @@ fabric-loader = { prefer = "0.20.1", strictly = "[0.19.5,)" }
 fabric-api = { prefer = "0.116.19+1.21.1", strictly = "[0,)" }
 fabric-kotlin = { prefer = "1.14.4+kotlin.2.5.0", strictly = "[1.13.13,)" }
 
-modmenu = { prefer = "11.0.4", strictly = "[11,12)" }
+modmenu = { prefer = "11.0.5", strictly = "[11,12)" }
 
 [libraries]
 fabric-loader = { group = "net.fabricmc", name = "fabric-loader", version.ref = "fabric-loader" }
